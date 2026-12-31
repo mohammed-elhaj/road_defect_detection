@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/mohammed-elhaj/road_defect_detection/actions/workflows/tests.yml/badge.svg)](https://github.com/mohammed-elhaj/road_defect_detection/actions/workflows/tests.yml)
 
-A web app that finds road defects, such as potholes and cracks, in a photo. Upload an image and a fine-tuned **YOLOv8** model draws a box around each defect, with its class and confidence, next to the original.
+A web app that finds road defects in a photo. Upload an image and a fine-tuned **YOLOv8** model draws a box around each defect, with its class and confidence, next to the original.
 
 ## How it works
 
