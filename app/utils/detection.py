@@ -7,9 +7,9 @@ class RoadDefectDetector:
         """Initialize the YOLO model"""
         self.model = YOLO(model_path)
     
-    def detect(self, image):
-        """Perform detection on an image"""
-        results = self.model(image)
+    def detect(self, image, conf=0.25):
+        """Perform detection on an image, keeping boxes with confidence >= conf"""
+        results = self.model(image, conf=conf)
         return self._process_results(results[0])
     
     def _process_results(self, result):

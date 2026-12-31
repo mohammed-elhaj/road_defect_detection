@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.detection import RoadDefectDetector
+from config.settings import MODEL_PATH, CONFIDENCE_THRESHOLD
 import cv2
 import numpy as np
 from PIL import Image
@@ -8,7 +9,7 @@ import tempfile
 # Initialize detector
 @st.cache_resource
 def load_detector():
-    return RoadDefectDetector(model_path="models/best.pt")
+    return RoadDefectDetector(model_path=MODEL_PATH)
 
 def main():
     st.title("Road Defect Detection")
@@ -32,7 +33,7 @@ def main():
             # Display original image
             with col1:
                 st.subheader("Original Image")
-                image = Image.open(uploaded_file)
+                image = Image.open(uploaded_file).convert("RGB")  # PNGs can have an alpha channel
                 st.image(image, use_column_width=True)
 
             # Process image for detection
@@ -44,7 +45,7 @@ def main():
                 
                 # Perform detection
                 with st.spinner("Detecting defects..."):
-                    detections = detector.detect(image_np)
+                    detections = detector.detect(image_np, conf=CONFIDENCE_THRESHOLD)
                     
                     if len(detections['boxes']) > 0:
                         # Display results
